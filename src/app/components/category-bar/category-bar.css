@@ -1,0 +1,32 @@
+.category-strip {
+  background: white;
+  border-bottom: 1px solid #d2d2d7;
+  padding: 12px 0;
+}
+
+.strip-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.category-strip button {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #86868b;
+  padding-bottom: 4px;
+  transition: 0.2s;
+}
+
+.category-strip button:hover {
+  color: #1d1d1f;
+}
+
+.category-strip button.active {
+  color: #0071e3;
+  border-bottom: 2px solid #0071e3;
+}

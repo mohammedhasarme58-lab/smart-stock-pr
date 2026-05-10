@@ -1,0 +1,15 @@
+<div class="add-box">
+  <h2>{{ lang.text().addTitle }}</h2>
+  <div class="inputs-row">
+    <input #nameInput type="text" [placeholder]="lang.text().nameLabel">
+    <input #qtyInput type="number" [placeholder]="lang.text().qtyLabel" min="1">
+    <select #catSelect>
+      @for (cat of categories; track cat) {
+        <option [value]="cat">{{ translatedCategory(cat) }}</option>
+      }
+    </select>
+    <button class="add-btn" (click)="onSubmit(nameInput, qtyInput, catSelect)">
+      {{ lang.text().addBtn }}
+    </button>
+  </div>
+</div>

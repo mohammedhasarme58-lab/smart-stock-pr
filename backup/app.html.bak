@@ -1,0 +1,23 @@
+<div [attr.dir]="lang.isRtl() ? 'rtl' : 'ltr'" class="app-container">
+
+  <app-header (search)="onSearch($event)" />
+
+  <app-category-bar
+    [selectedCategory]="selectedCategory()"
+    (categoryChange)="onCategoryChange($event)"
+  />
+
+  <main class="main-layout">
+    <app-add-product-form (productAdded)="onProductAdded($event)" />
+
+    <div class="inventory-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          (removed)="onProductRemoved($event)"
+        />
+      }
+    </div>
+  </main>
+
+</div>

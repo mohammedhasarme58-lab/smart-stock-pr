@@ -1,0 +1,41 @@
+<header class="app-navbar" [attr.dir]="lang.isRtl() ? 'rtl' : 'ltr'">
+  <div class="navbar-content">
+
+    <!-- Left: hamburger + brand -->
+    <div class="navbar-left">
+      <button class="menu-btn" (click)="onMenuClick()" aria-label="Open menu">
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+      <div class="brand">
+        <span class="brand-emoji">📦</span>
+        <span class="brand-text">{{ lang.text().title }}</span>
+      </div>
+    </div>
+
+    <!-- Center: nav links -->
+    <nav class="navbar-links">
+      <a href="#" class="nav-link active">{{ lang.isRtl() ? 'الرئيسية' : 'Home' }}</a>
+      <a href="#inventory" class="nav-link">{{ lang.isRtl() ? 'المخزون' : 'Inventory' }}</a>
+      <a href="#about" class="nav-link">{{ lang.isRtl() ? 'حول' : 'About' }}</a>
+      <a href="#contact" class="nav-link">{{ lang.isRtl() ? 'اتصل بنا' : 'Contact' }}</a>
+    </nav>
+
+    <!-- Right: search + lang -->
+    <div class="navbar-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          [placeholder]="lang.text().searchPlaceholder"
+          (input)="onSearchInput($event)"
+        >
+      </div>
+      <button class="lang-btn" (click)="lang.toggleLanguage()">
+        {{ lang.text().langBtn }}
+      </button>
+    </div>
+
+  </div>
+</header>

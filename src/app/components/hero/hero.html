@@ -1,0 +1,53 @@
+<section class="hero" [attr.dir]="lang.isRtl() ? 'rtl' : 'ltr'">
+  <div class="hero-image-container">
+    <img
+      src="business_hero.png"
+      alt="SmartStock Pro - Smart Inventory Management"
+      class="hero-image"
+    >
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      {{ lang.isRtl() ? 'نظام ذكي لإدارة المخزون' : 'Smart Inventory System' }}
+    </div>
+
+    <h1 class="hero-title">
+      {{ lang.isRtl()
+        ? 'إدارة مخزونك بذكاء'
+        : 'Manage Your Stock Smartly'
+      }}
+    </h1>
+
+    <p class="hero-subtitle">
+      {{ lang.isRtl()
+        ? 'تتبع الإلكترونيات، المطاعم، وعمليات الميناء في منصة واحدة.'
+        : 'Track electronics, restaurant supplies, and port operations — all in one powerful platform.'
+      }}
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">3</span>
+        <span class="hero-stat-label">{{ lang.isRtl() ? 'أقسام' : 'Categories' }}</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">24/7</span>
+        <span class="hero-stat-label">{{ lang.isRtl() ? 'وصول' : 'Access' }}</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">100%</span>
+        <span class="hero-stat-label">{{ lang.isRtl() ? 'آمن' : 'Secure' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>

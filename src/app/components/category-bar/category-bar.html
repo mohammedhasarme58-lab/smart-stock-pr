@@ -1,0 +1,12 @@
+<nav class="category-strip">
+  <div class="strip-content">
+    @for (key of categoryKeys; track key) {
+      <button
+        [class.active]="selectedCategory() === key"
+        (click)="select(key)"
+      >
+        {{ translatedLabel(key) }}
+      </button>
+    }
+  </div>
+</nav>

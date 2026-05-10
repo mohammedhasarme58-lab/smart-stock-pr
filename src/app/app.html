@@ -1,0 +1,99 @@
+<div [attr.dir]="lang.isRtl() ? 'rtl' : 'ltr'" class="app-container">
+
+  <!-- Sidenav -->
+  <app-sidenav
+    [isOpen]="sidenavOpen()"
+    [selectedCategory]="selectedCategory()"
+    (categoryChange)="onCategoryChange($event)"
+    (closed)="closeSidenav()"
+  />
+
+  <!-- Navbar -->
+  <app-header
+    (search)="onSearch($event)"
+    (menuToggle)="toggleSidenav()"
+  />
+
+  <!-- Hero Section with Business Image -->
+  <app-hero />
+
+  <!-- Category Dashboard Cards -->
+  <div class="dashboard-sections" id="inventory">
+    <div
+      class="dashboard-card electronics"
+      [class.active]="selectedCategory() === 'Electronics'"
+      (click)="onCategoryChange('Electronics')"
+    >
+      <div class="card-icon">💻</div>
+      <div class="card-content">
+        <h3>{{ lang.translateCategory('Electronics') }}</h3>
+        <p>{{ lang.isRtl() ? 'إدارة الأجهزة والمعدات' : 'Manage devices and gear' }}</p>
+      </div>
+    </div>
+
+    <div
+      class="dashboard-card restaurant"
+      [class.active]="selectedCategory() === 'Restaurant'"
+      (click)="onCategoryChange('Restaurant')"
+    >
+      <div class="card-icon">🍴</div>
+      <div class="card-content">
+        <h3>{{ lang.translateCategory('Restaurant') }}</h3>
+        <p>{{ lang.isRtl() ? 'مخزون الأطعمة والمطبخ' : 'Food and kitchen stock' }}</p>
+      </div>
+    </div>
+
+    <div
+      class="dashboard-card port"
+      [class.active]="selectedCategory() === 'Port'"
+      (click)="onCategoryChange('Port')"
+    >
+      <div class="card-icon">⚓</div>
+      <div class="card-content">
+        <h3>{{ lang.translateCategory('Port') }}</h3>
+        <p>{{ lang.isRtl() ? 'لوجستيات ومعدات الميناء' : 'Port logistics and equipment' }}</p>
+      </div>
+    </div>
+
+    <div
+      class="dashboard-card all"
+      [class.active]="selectedCategory() === 'All'"
+      (click)="onCategoryChange('All')"
+    >
+      <div class="card-icon">📦</div>
+      <div class="card-content">
+        <h3>{{ lang.translateCategory('All') }}</h3>
+        <p>{{ lang.isRtl() ? 'عرض كافة العناصر' : 'View all items' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="main-layout">
+    <div class="action-bar">
+      <app-add-product-form (productAdded)="onProductAdded($event)" />
+    </div>
+
+    <div class="section-title">
+      <h2>{{ lang.translateCategory(selectedCategory()) }}</h2>
+    </div>
+
+    <div class="inventory-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          (removed)="onProductRemoved($event)"
+        />
+      }
+      @if (filteredProducts().length === 0) {
+        <div class="empty-state">
+          <p>{{ lang.isRtl() ? 'لا توجد عناصر مطابقة' : 'No matching items found' }}</p>
+        </div>
+      }
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <app-footer />
+
+</div>

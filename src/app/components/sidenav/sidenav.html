@@ -1,0 +1,53 @@
+<!-- Backdrop overlay -->
+<div
+  class="sidenav-backdrop"
+  [class.visible]="isOpen()"
+  (click)="closeSidenav()"
+></div>
+
+<!-- Sidenav panel -->
+<aside class="sidenav-panel" [class.open]="isOpen()" [attr.dir]="lang.isRtl() ? 'rtl' : 'ltr'">
+  <div class="sidenav-header">
+    <div class="sidenav-brand">
+      <span class="sidenav-logo">📦</span>
+      <div>
+        <h2 class="sidenav-title">SmartStock Pro</h2>
+        <p class="sidenav-subtitle">
+          {{ lang.isRtl() ? 'إدارة المخزون' : 'Inventory Manager' }}
+        </p>
+      </div>
+    </div>
+    <button class="close-btn" (click)="closeSidenav()" aria-label="Close menu">✕</button>
+  </div>
+
+  <nav class="sidenav-nav">
+    <h3 class="nav-section-title">
+      {{ lang.isRtl() ? 'الأقسام' : 'Categories' }}
+    </h3>
+
+    @for (item of navItems; track item.key) {
+      <button
+        class="nav-item"
+        [class.active]="selectedCategory() === item.key"
+        (click)="selectCategory(item.key)"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ lang.isRtl() ? item.labelAr : item.labelEn }}</span>
+        <span class="nav-badge">{{ getCategoryCount(item.key) }}</span>
+      </button>
+    }
+  </nav>
+
+  <div class="sidenav-footer">
+    <div class="stats-card">
+      <div class="stat">
+        <span class="stat-value">{{ getCategoryCount('All') }}</span>
+        <span class="stat-label">{{ lang.isRtl() ? 'إجمالي العناصر' : 'Total Items' }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">3</span>
+        <span class="stat-label">{{ lang.isRtl() ? 'الأقسام' : 'Categories' }}</span>
+      </div>
+    </div>
+  </div>
+</aside>

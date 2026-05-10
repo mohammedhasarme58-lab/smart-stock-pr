@@ -1,0 +1,8 @@
+<div class="card-header">
+  <h3>{{ product().name }}</h3>
+  <button class="delete-icon" (click)="onDelete()">🗑️</button>
+</div>
+<div class="meta">
+  <span class="tag">{{ translatedCategory }}</span>
+  <span class="count">{{ product().quantity }} {{ lang.text().unit }}</span>
+</div>
